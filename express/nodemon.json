@@ -1,0 +1,4 @@
+{
+  "exec": "node main.js",
+  "watch": ["main.js"]
+}

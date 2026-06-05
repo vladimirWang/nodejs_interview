@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ChatSession {
+  id                  String                @id @db.Uuid
+  userId              Int
+  title               String?
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime
+  agent_chat_messages agent_chat_messages[]
+}
+
+model KnowledgeFile {
+  id        Int       @id @default(autoincrement())
+  filename  String
+  filepath  String    @unique
+  filetype  String
+  filesize  Int
+  md5       String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime
+  deletedAt DateTime?
+}
+
+model User {
+  id                  Int                   @id @default(autoincrement())
+  email               String                @unique
+  password            String
+  salt                String
+  agent_chat_messages agent_chat_messages[]
+  dishes              dishes[]
+}
+
+model agent_chat_messages {
+  id          BigInt      @id @default(autoincrement())
+  session_id  String      @db.Uuid
+  payload     Json
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime
+  deletedAt   DateTime?
+  user_id     Int
+  ChatSession ChatSession @relation(fields: [session_id], references: [id])
+  User        User        @relation(fields: [user_id], references: [id])
+
+  @@index([session_id])
+  @@index([user_id])
+}
+
+model dishes {
+  id         Int       @id @default(autoincrement())
+  user_id    Int
+  image_url  String[]
+  title      String?
+  created_at DateTime  @default(now())
+  updated_at DateTime
+  content    String
+  deleted_at DateTime?
+  User       User      @relation(fields: [user_id], references: [id])
+
+  @@index([user_id])
+}

@@ -2,6 +2,26 @@
 1. 简述 CommonJS 和 ES Module 的区别
 2. 写一段代码：用 fs 读取文件（异步 / 非阻塞）
 3. Node.js 中 process.nextTick 和 Promise 谁先执行？
+```js
+console.log('同步代码1');
+
+Promise.resolve().then(() => {
+  console.log('Promise.then');
+});
+
+process.nextTick(() => {
+  console.log('process.nextTick');
+});
+
+console.log('同步代码2');
+/*
+结果：
+  同步代码1
+  同步代码2
+  process.nextTick
+  Promise.then
+*/ 
+```
 4. 如何启动一个监听 3000 端口的 HTTP 服务？
 ```shell
 # 功能验证代码 test.sh
